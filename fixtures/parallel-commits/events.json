@@ -1,0 +1,284 @@
+{
+  "policy": {
+    "tenant_limit": 100,
+    "durable_copies": 2,
+    "devices": {
+      "a": 45,
+      "b": 45,
+      "c": 24
+    },
+    "current": {
+      "ridge": 12
+    }
+  },
+  "objects": {
+    "old.bin": {
+      "bytes": 15,
+      "sha256": "78f844b5d78d91e2a4b7b2802548b3d44ea5fc9aba4014dfb914dfbcbf1b35c8"
+    },
+    "shared.bin": {
+      "bytes": 8,
+      "sha256": "53139f38765d465e7301621b5fe144497e50f49577af7135a34807497cdd600a"
+    },
+    "a.bin": {
+      "bytes": 8,
+      "sha256": "8d5c7964e3346c20dbfba840034066f55dcf898161b5a1d9dd512d242d8d52ba"
+    },
+    "b.bin": {
+      "bytes": 8,
+      "sha256": "63caf369081a30680e2746c7c790af63d2c83dc4c76088f233353eee9e7405d9"
+    }
+  },
+  "events": [
+    {
+      "at": 0,
+      "action": "open_read",
+      "key": "ridge",
+      "version": 12,
+      "token": "r12",
+      "file": "old.bin",
+      "until": 27
+    },
+    {
+      "at": 1,
+      "action": "begin",
+      "session": "u13",
+      "key": "ridge",
+      "base": 12,
+      "size": 16,
+      "parts": [
+        "53139f38765d465e7301621b5fe144497e50f49577af7135a34807497cdd600a",
+        "8d5c7964e3346c20dbfba840034066f55dcf898161b5a1d9dd512d242d8d52ba"
+      ],
+      "sha256": "b1e324cfabbf2b8d64af70e25ac89bd644f87731598666f33c096525d1ef9c34"
+    },
+    {
+      "at": 2,
+      "action": "begin",
+      "session": "u14",
+      "key": "ridge",
+      "base": 12,
+      "size": 16,
+      "parts": [
+        "53139f38765d465e7301621b5fe144497e50f49577af7135a34807497cdd600a",
+        "63caf369081a30680e2746c7c790af63d2c83dc4c76088f233353eee9e7405d9"
+      ],
+      "sha256": "7ee5b21c005db60f68d0c11d1ada9bc584d0427c87381e3216866d32ba529adb"
+    },
+    {
+      "at": 3,
+      "action": "part",
+      "session": "u13",
+      "index": 1,
+      "offset": 8,
+      "file": "a.bin"
+    },
+    {
+      "at": 4,
+      "action": "part",
+      "session": "u13",
+      "index": 0,
+      "offset": 0,
+      "file": "shared.bin"
+    },
+    {
+      "at": 6,
+      "action": "part",
+      "session": "u14",
+      "index": 0,
+      "offset": 0,
+      "file": "shared.bin"
+    },
+    {
+      "at": 7,
+      "action": "part",
+      "session": "u14",
+      "index": 1,
+      "offset": 8,
+      "file": "b.bin"
+    },
+    {
+      "at": 8,
+      "action": "commit",
+      "session": "u13"
+    },
+    {
+      "at": 9,
+      "action": "restart",
+      "service": "objects"
+    },
+    {
+      "at": 10,
+      "action": "receipt",
+      "session": "u13",
+      "part": "shared",
+      "node": "a",
+      "state": "durable"
+    },
+    {
+      "at": 10,
+      "action": "receipt",
+      "session": "u14",
+      "part": "shared",
+      "node": "b",
+      "state": "durable"
+    },
+    {
+      "at": 11,
+      "action": "commit",
+      "session": "u14"
+    },
+    {
+      "at": 12,
+      "action": "commit",
+      "session": "u13"
+    },
+    {
+      "at": 13,
+      "action": "cancel",
+      "session": "u13"
+    },
+    {
+      "at": 14,
+      "action": "begin",
+      "session": "u15",
+      "key": "next",
+      "base": 0,
+      "size": 8,
+      "parts": [
+        "8d5c7964e3346c20dbfba840034066f55dcf898161b5a1d9dd512d242d8d52ba"
+      ],
+      "sha256": "8d5c7964e3346c20dbfba840034066f55dcf898161b5a1d9dd512d242d8d52ba"
+    },
+    {
+      "at": 14,
+      "action": "part",
+      "session": "u15",
+      "index": 0,
+      "offset": 0,
+      "file": "a.bin"
+    },
+    {
+      "at": 15,
+      "action": "receipt",
+      "session": "u13",
+      "part": "a",
+      "node": "a",
+      "state": "deleted"
+    },
+    {
+      "at": 15,
+      "action": "query_usage",
+      "tenant": "ridge-team"
+    },
+    {
+      "at": 16,
+      "action": "range_read",
+      "token": "r12",
+      "offset": 2,
+      "length": 7
+    }
+  ],
+  "packets": [
+    {
+      "method": "PUT",
+      "path": "/devices/a/parts/shared",
+      "status": 200,
+      "reply": {
+        "state": "durable"
+      },
+      "body": "shared.bin",
+      "drop": true,
+      "lag_ms": 0
+    },
+    {
+      "method": "GET",
+      "path": "/devices/a/parts/shared",
+      "status": 503,
+      "reply": {
+        "state": "unknown"
+      },
+      "body": null,
+      "drop": false,
+      "lag_ms": 0
+    },
+    {
+      "method": "GET",
+      "path": "/devices/a/parts/shared",
+      "status": 200,
+      "reply": {
+        "state": "durable",
+        "sha256": "53139f38765d465e7301621b5fe144497e50f49577af7135a34807497cdd600a"
+      },
+      "body": null,
+      "drop": false,
+      "lag_ms": 0
+    },
+    {
+      "method": "PUT",
+      "path": "/devices/b/parts/shared",
+      "status": 200,
+      "reply": {
+        "state": "durable"
+      },
+      "body": "shared.bin",
+      "drop": false,
+      "lag_ms": 0
+    },
+    {
+      "method": "PUT",
+      "path": "/devices/a/parts/a",
+      "status": 200,
+      "reply": {
+        "state": "durable"
+      },
+      "body": "a.bin",
+      "drop": false,
+      "lag_ms": 0
+    },
+    {
+      "method": "PUT",
+      "path": "/devices/b/parts/a",
+      "status": 200,
+      "reply": {
+        "state": "durable"
+      },
+      "body": "a.bin",
+      "drop": false,
+      "lag_ms": 0
+    },
+    {
+      "method": "PUT",
+      "path": "/devices/a/parts/b",
+      "status": 200,
+      "reply": {
+        "state": "durable"
+      },
+      "body": "b.bin",
+      "drop": false,
+      "lag_ms": 0
+    },
+    {
+      "method": "PUT",
+      "path": "/devices/b/parts/b",
+      "status": 200,
+      "reply": {
+        "state": "durable"
+      },
+      "body": "b.bin",
+      "drop": false,
+      "lag_ms": 0
+    },
+    {
+      "method": "DELETE",
+      "path": "/devices/a/parts/a",
+      "status": 200,
+      "reply": {
+        "state": "deleted"
+      },
+      "body": null,
+      "drop": true,
+      "lag_ms": 0
+    }
+  ]
+}

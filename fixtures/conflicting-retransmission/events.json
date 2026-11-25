@@ -1,0 +1,87 @@
+{
+  "policy": {
+    "tenant_limit": 16,
+    "durable_copies": 2,
+    "devices": {
+      "a": 12,
+      "b": 12
+    }
+  },
+  "objects": {
+    "valid.bin": {
+      "bytes": 4,
+      "sha256": "bf20df7e39d1bc0f3957371caf4f6160397d4efbe7574572b3d1754f6bd12786"
+    },
+    "bad.bin": {
+      "bytes": 4,
+      "sha256": "a956a2c45eaec7c4b71525bedcaa9945aaacfbd2d6b53e9afcf3aa74f6e70673"
+    }
+  },
+  "events": [
+    {
+      "at": 0,
+      "action": "begin",
+      "session": "short",
+      "key": "new",
+      "base": 0,
+      "size": 4,
+      "parts": [
+        "bf20df7e39d1bc0f3957371caf4f6160397d4efbe7574572b3d1754f6bd12786"
+      ],
+      "sha256": "bf20df7e39d1bc0f3957371caf4f6160397d4efbe7574572b3d1754f6bd12786"
+    },
+    {
+      "at": 1,
+      "action": "part",
+      "session": "short",
+      "index": 0,
+      "offset": 0,
+      "file": "valid.bin"
+    },
+    {
+      "at": 2,
+      "action": "part",
+      "session": "short",
+      "index": 0,
+      "offset": 0,
+      "file": "bad.bin"
+    },
+    {
+      "at": 3,
+      "action": "part",
+      "session": "short",
+      "index": 0,
+      "offset": 0,
+      "file": "valid.bin"
+    },
+    {
+      "at": 4,
+      "action": "commit",
+      "session": "short"
+    }
+  ],
+  "packets": [
+    {
+      "method": "PUT",
+      "path": "/devices/a/parts/valid",
+      "status": 200,
+      "reply": {
+        "state": "durable"
+      },
+      "body": "valid.bin",
+      "drop": false,
+      "lag_ms": 0
+    },
+    {
+      "method": "PUT",
+      "path": "/devices/b/parts/valid",
+      "status": 200,
+      "reply": {
+        "state": "durable"
+      },
+      "body": "valid.bin",
+      "drop": false,
+      "lag_ms": 0
+    }
+  ]
+}
